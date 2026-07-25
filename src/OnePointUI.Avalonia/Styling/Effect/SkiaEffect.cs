@@ -5,6 +5,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media;
 using Avalonia.Styling;
 using OnePointUI.Avalonia.Style.Core;
+using OnePointUI.Avalonia.Styling.Colors;
 using SkiaSharp;
 
 namespace OnePointUI.Avalonia.Styling.Effect;
@@ -45,7 +46,7 @@ public class SkiaEffect
     {
         _shaderString = shaderString;
         _rawShaderString = rawShaderString;
-        var compiledEffect = SKRuntimeEffect.Create(_shaderString, out var errors);
+        var compiledEffect = SKRuntimeEffect.CreateShader(_shaderString, out var errors);
         Effect = compiledEffect ?? throw new ShaderCompilationException(errors);
     }
 
@@ -68,7 +69,7 @@ public class SkiaEffect
         else if (ThemeManager.CurrentThemeVariant == ThemeVariant.Light)
         {
             var color = ThemeManager.AccentColor;
-            _backgroundPrimaryAlloc = new[] { Colors.White.R / 255f, Colors.White.G / 255f, Colors.White.B / 255f };
+            _backgroundPrimaryAlloc = new[] { global::Avalonia.Media.Colors.White.R / 255f, global::Avalonia.Media.Colors.White.G / 255f, global::Avalonia.Media.Colors.White.B / 255f };
             _backgroundAlloc = new[]
                 { color.Lighten(0.3).R / 255f, color.Lighten(0.3).G / 255f, color.Lighten(0.3).B / 255f };
             _backgroundAccentAlloc = new[]
@@ -173,7 +174,7 @@ public class SkiaEffect
             { "iAlpha", alpha }
         };
 
-        return Effect.ToShader(true, inputs);
+        return Effect.ToShader(inputs);
     }
 
     internal SKShader ToShaderWithCustomUniforms(Func<SKRuntimeEffect, SKRuntimeEffectUniforms> uniformFactory,
@@ -184,7 +185,7 @@ public class SkiaEffect
         uniforms.Add("iResolution", new[] { (float)bounds.Width, (float)bounds.Height, 0f });
         uniforms.Add("iTime", timeSeconds * animationScale);
         uniforms.Add("iAlpha", alpha);
-        return Effect.ToShader(true, uniforms);
+        return Effect.ToShader(uniforms);
     }
 
     /// <summary>

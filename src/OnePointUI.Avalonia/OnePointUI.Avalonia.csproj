@@ -9,9 +9,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="11.3.15" />
-        <PackageReference Include="Avalonia.Skia" Version="11.3.15" />
-        <PackageReference Include="SkiaSharp" Version="2.88.9"/>
+        <PackageReference Include="Avalonia" Version="12.1.0" />
+        <PackageReference Include="Avalonia.Skia" Version="12.1.0" />
+        <PackageReference Include="SkiaSharp" Version="3.119.4" />
     </ItemGroup>
 
     <ItemGroup>
@@ -35,6 +35,9 @@
         <Compile Update="Styling\Controls\OnePointControls\Notice\Info\NoticePanel.axaml.cs">
             <DependentUpon>NoticePanel.axaml</DependentUpon>
             <SubType>Code</SubType>
+        </Compile>
+        <Compile Update="Styling\Controls\OnePointControls\Items\SteamCard.axaml.cs">
+          <DependentUpon>SteamCard.axaml</DependentUpon>
         </Compile>
     </ItemGroup>
 

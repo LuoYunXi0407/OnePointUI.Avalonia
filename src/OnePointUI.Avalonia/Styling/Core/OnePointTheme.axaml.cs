@@ -42,7 +42,7 @@ public class OnePointTheme : Styles, IResourceProvider
         }
     }
 
-    private void OnApplicationResourcesChanged(object? sender, EventArgs e)
+    private void OnApplicationResourcesChanged(object? sender, ResourcesChangedEventArgs e)
     {
         if (sender is Application app && Application.Current != null)
             try
@@ -61,7 +61,7 @@ public class OnePointTheme : Styles, IResourceProvider
             catch (Exception ex)
             {
                 // 处理异常
-                Debug.WriteLine($"主题资源应用失败: {ex.Message}");
+                Console.WriteLine($@"主题资源应用失败: {ex.Message}");
             }
 
         ThemeManager.Instance.SetAccentColor(AccentColor);
